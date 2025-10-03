@@ -21,7 +21,14 @@
   },
   "linux": {
     "capabilities": [
-      "CAP_SYS_ADMIN"
+      "CAP_SYS_ADMIN",
+      "CAP_CHOWN",
+      "CAP_SYS_PTRACE",
+      "CAP_IPC_LOCK",
+      "CAP_IPC_OWNER",
+      "CAP_NET_ADMIN",
+      "CAP_MKNOD",
+      "CAP_SYS_MODULE"
     ],
     "allowAllDevices": true
   },
@@ -52,6 +59,22 @@
       "options": ["bind","rbind"]
     },
     {
+      "name": "sys",
+      "description": "Host /sys",
+      "source": "/sys",
+      "destination": "/sys",
+      "type": "bind",
+      "options": ["bind","rbind"]
+    },
+    {
+      "name": "lib",
+      "description": "Host /lib",
+      "source": "/lib",
+      "destination": "/lib",
+      "type": "bind",
+      "options": ["bind","rbind"]
+    },
+    {
       "name": "mount-binary",
       "description": "Host mount binary",
       "source": "/usr/bin/mount",
@@ -66,6 +89,22 @@
       "destination": "/usr/bin/umount",
       "type": "bind",
       "options": ["bind", "ro"]
+    },
+      {
+      "name": "mount-binary local",
+      "description": "Host mount binary",
+      "source": "/usr/bin/mount",
+      "destination": "/usr/local/bin/mount",
+      "type": "bind",
+      "options": ["bind", "ro"]
+    },
+    {
+      "name": "umount-binary local",
+      "description": "Host umount binary",
+      "source": "/usr/bin/umount",
+      "destination": "/usr/local/bin/umount",
+      "type": "bind",
+      "options": ["bind", "ro"]
     }
   ],
   "env": [
@@ -78,6 +117,11 @@
       "description": "Method used to detect filesystem types (blkid or lsblk)",
       "name": "FILESYSTEM_TYPE_DETECTION_STRATEGY",
       "value": "blkid"
+    },
+    {
+      "description": "host mount",
+      "name": "USE_HOST_MOUNT_TOOLS",
+      "value": "1"
     }
   ] 
 }
